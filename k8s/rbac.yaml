@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: intern-user
+  namespace: intern-shahbaz
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: intern-role
+  namespace: intern-shahbaz
+rules:
+- apiGroups: [""]
+  resources:
+  - pods
+  - pods/log
+  - pods/exec
+  - pods/portforward
+  - services
+  - endpoints
+  - configmaps
+  - secrets
+  - persistentvolumeclaims
+  - events
+  verbs: ["*"]
+- apiGroups: ["apps"]
+  resources: ["deployments", "statefulsets", "replicasets"]
+  verbs: ["*"]
+- apiGroups: ["networking.k8s.io"]
+  resources: ["ingresses"]
+  verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: intern-binding
+  namespace: intern-shahbaz
+subjects:
+- kind: ServiceAccount
+  name: intern-user
+  namespace: intern-shahbaz
+roleRef:
+  kind: Role
+  name: intern-role
+  apiGroup: rbac.authorization.k8s.io

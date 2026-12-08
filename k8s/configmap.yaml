@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notes-config
+data:
+  APP_TITLE: "Intern Notes App"
+  LOG_LEVEL: "info"
+  DB_HOST: "postgres"
+  DB_NAME: "notes"
+  DB_USER: "notes"
