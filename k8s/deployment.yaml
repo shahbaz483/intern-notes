@@ -32,7 +32,7 @@ spec:
           emptyDir: {}
       containers:
         - name: notes
-          image: ${IMAGE}:1.0.0
+          image: ${IMAGE}:1.1.0
           ports:
             - containerPort: 8080
           envFrom:

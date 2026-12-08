@@ -47,7 +47,7 @@ def ensure_table():
 PAGE = """<!doctype html>
 <title>{{ title }}</title>
 <h1>{{ title }}</h1>
-<p>Served by pod: <b>{{ pod }}</b></p>
+<p>Served by pod: <b>{{ pod }}</b> | Version: <b>1.1.0</b></p>
 <form method="post" action="/add">
   <input name="text" required maxlength="200" placeholder="Write a note">
   <button>Add</button>
